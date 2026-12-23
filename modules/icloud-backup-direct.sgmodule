@@ -1,0 +1,5 @@
+#!name=iCloud 备份直连
+#!desc=为 iCloud 备份相关的 Apple、AWS 和 Google 存储域名添加直连例外
+
+[Rule]
+RULE-SET,https://raw.githubusercontent.com/fffllight/surge-rules/main/rules/icloud-backup-direct.list,DIRECT
