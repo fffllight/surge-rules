@@ -1,0 +1,5 @@
+# iCloud 备份直连例外
+# 仅匹配已观察到的备份相关域名，避免整个 Google / AWS 直连。
+DOMAIN-SUFFIX,icloud-content.com
+DOMAIN,s3.dualstack.ap-southeast-1.amazonaws.com
+DOMAIN,content-storage-upload.googleapis.com
