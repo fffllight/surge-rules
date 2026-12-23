@@ -1,0 +1,5 @@
+# Tailscale tailnet 网段
+# 发往 tailnet 节点地址的流量必须交给 Tailscale 策略，
+# 否则会被当作普通直连丢到物理网卡，永远到不了对端。
+IP-CIDR,100.64.0.0/10
+IP-CIDR6,fd7a:115c:a1e0::/48
