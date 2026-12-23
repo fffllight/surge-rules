@@ -1,0 +1,5 @@
+#!name=Tailscale 网段直达
+#!desc=将 100.64.0.0/10 与 tailnet IPv6 网段的流量路由到 Tailscale 策略
+
+[Rule]
+RULE-SET,https://raw.githubusercontent.com/fffllight/surge-rules/main/rules/tailscale-tailnet.list,Tailscale
