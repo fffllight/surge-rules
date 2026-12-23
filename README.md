@@ -15,6 +15,17 @@ RULE-SET,https://raw.githubusercontent.com/fffllight/surge-rules/main/rules/iclo
 
 规则仅针对 iCloud 内容域名和两个存储端点。AWS、Google 端点也可能被其他服务共用，匹配它们的所有请求均会直连。启用后请在 Surge 请求详情中确认实际出口为 DIRECT，不需要将整个 AWS 或 Google 域名直连。
 
+## Tailscale 网段直达
+
+- [模块链接](https://raw.githubusercontent.com/fffllight/surge-rules/main/modules/tailscale-tailnet.sgmodule)：在 Surge 的模块页面通过 URL 安装并启用。
+- [规则集链接](https://raw.githubusercontent.com/fffllight/surge-rules/main/rules/tailscale-tailnet.list)：也可以在配置的 `[Rule]` 中手动添加以下一行，放在其他代理规则之前。
+
+```ini
+RULE-SET,https://raw.githubusercontent.com/fffllight/surge-rules/main/rules/tailscale-tailnet.list,Tailscale
+```
+
+Surge 里的 Tailscale 是策略而非系统 VPN：浏览器访问 tailnet 节点 IP（100.64.0.0/10）时，必须有规则把流量交给 Tailscale 策略，否则会被当作普通直连从物理网卡发出，请求记录里也不会出现。本规则覆盖 IPv4 的 100.64.0.0/10 与 tailnet 的 IPv6 网段 fd7a:115c:a1e0::/48；策略名按本机配置里的 Tailscale 策略名填写，此处为 `Tailscale`。
+
 ## 目录
 
 - `rules/`：可订阅的规则集。
