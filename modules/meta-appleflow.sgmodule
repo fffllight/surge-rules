@@ -1,0 +1,12 @@
+#!name=Meta 与 AppleFlow 分流
+#!desc=Meta 和 AI 扩展走 🤖 AI，PCC 走 Proxy，APNs 和中文 Siri 直连。
+
+[General]
+always-real-ip = %APPEND% guzzoni.apple.com, *.guzzoni.apple.com, *.siri.apple.com, dejavu.apple.com, sequoia.apple.com, *.smoot.apple.com
+
+[Rule]
+RULE-SET,https://surge.bojin.co/geosite/strict/meta,"🤖 AI"
+RULE-SET,https://raw.githubusercontent.com/Kianuni/AppleFlow/main/rules/surge/Apple-APNs-Direct.list,DIRECT
+RULE-SET,https://raw.githubusercontent.com/Kianuni/AppleFlow/main/rules/surge/Apple-AI-Ext.list,"🤖 AI"
+RULE-SET,https://raw.githubusercontent.com/Kianuni/AppleFlow/main/rules/surge/Apple-PCC.list,Proxy
+RULE-SET,https://raw.githubusercontent.com/Kianuni/AppleFlow/main/rules/surge/Siri-Direct.list,DIRECT

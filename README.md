@@ -2,6 +2,18 @@
 
 集中维护常用的 Surge 分流规则与模块，优先使用范围明确的域名匹配，避免误伤其他服务。
 
+## 一次安装全部规则
+
+在 Surge → 模块 → 通过 URL 安装，粘贴 [Cyan 综合分流](https://raw.githubusercontent.com/fffllight/surge-rules/main/modules/cyan.sgmodule) 的链接。启用前确认当前配置已有 `Tailscale`、`🤖 AI` 和 `Proxy` 策略。综合模块包含下方三个模块的规则，请勿重复启用。没有 Tailscale 策略时，可单独安装需要的模块。
+
+## Meta 与 AppleFlow 分流
+
+在 Surge 的模块页面通过 URL 安装并启用[分流模块](https://raw.githubusercontent.com/fffllight/surge-rules/main/modules/meta-appleflow.sgmodule)。主配置需有 `🤖 AI` 和 `Proxy` 两个同名策略。模块直接引用 Bojin 和 [AppleFlow](https://github.com/Kianuni/AppleFlow) 的上游规则集。
+
+- Meta、Apple AI 扩展 → `🤖 AI`
+- Apple PCC → `Proxy`
+- APNs、中文 Siri → `DIRECT`，并为 Siri 追加 6 项真实 IP 匹配。
+
 ## iCloud 备份直连
 
 - [模块链接](https://raw.githubusercontent.com/fffllight/surge-rules/main/modules/icloud-backup-direct.sgmodule)：在 Surge 的模块页面通过 URL 安装并启用。

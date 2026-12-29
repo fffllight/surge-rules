@@ -1,0 +1,14 @@
+#!name=Cyan 综合分流
+#!desc=包含 Tailscale、iCloud 备份、Meta 和 AppleFlow。需要 Tailscale、🤖 AI、Proxy 策略。
+
+[General]
+always-real-ip = %APPEND% guzzoni.apple.com, *.guzzoni.apple.com, *.siri.apple.com, dejavu.apple.com, sequoia.apple.com, *.smoot.apple.com
+
+[Rule]
+RULE-SET,https://raw.githubusercontent.com/fffllight/surge-rules/main/rules/icloud-backup-direct.list,DIRECT
+RULE-SET,https://surge.bojin.co/geosite/strict/meta,"🤖 AI"
+RULE-SET,https://raw.githubusercontent.com/Kianuni/AppleFlow/main/rules/surge/Apple-APNs-Direct.list,DIRECT
+RULE-SET,https://raw.githubusercontent.com/Kianuni/AppleFlow/main/rules/surge/Apple-AI-Ext.list,"🤖 AI"
+RULE-SET,https://raw.githubusercontent.com/Kianuni/AppleFlow/main/rules/surge/Apple-PCC.list,Proxy
+RULE-SET,https://raw.githubusercontent.com/Kianuni/AppleFlow/main/rules/surge/Siri-Direct.list,DIRECT
+RULE-SET,https://raw.githubusercontent.com/fffllight/surge-rules/main/rules/tailscale-tailnet.list,Tailscale
