@@ -8,10 +8,10 @@
 
 ```ini
 [Proxy Group]
-#!include https://raw.githubusercontent.com/fffllight/surge-rules/main/groups/mesl.conf
+#!include https://raw.githubusercontent.com/fffllight/surge-rules/main/groups/CyanGroup.conf
 ```
 
-如果当前版本不接受远程引用，直接用 [策略组文件](https://raw.githubusercontent.com/fffllight/surge-rules/main/groups/mesl.conf) 的内容替换整个 `[Proxy Group]` 段。粘贴版仍会随订阅更新节点，但不跟随仓库更新组定义。
+如果当前版本不接受远程引用，直接用 [策略组文件](https://raw.githubusercontent.com/fffllight/surge-rules/main/groups/CyanGroup.conf) 的内容替换整个 `[Proxy Group]` 段。粘贴版仍会随订阅更新节点，但不跟随仓库更新组定义。
 
 `Proxy` → `🌐 地区选择` → 地区组 → 节点。业务组选择 `Proxy` 跟随全局出口，或单独指定地区。地区组手动选择；家宽和低倍率按节点名额外筛选。Auto 和 Fallback 跨地区，固定出口时不要选。首次启用前检查各组选择。
 
