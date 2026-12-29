@@ -2,6 +2,21 @@
 
 集中维护常用的 Surge 分流规则与模块，优先使用范围明确的域名匹配，避免误伤其他服务。
 
+## MESL 地区策略组（Surge 关联配置）
+
+先复制一份关联配置试用。在副本中仅替换 `[Proxy Group]` 下原本的 `#!include MESL.conf`，不要追加第二份策略组。保留 `[Proxy]` 中的 MESL 引用和本地 Tailscale 策略，保留 `[Rule]` 引用。
+
+```ini
+[Proxy Group]
+#!include https://raw.githubusercontent.com/fffllight/surge-rules/main/groups/mesl.conf
+```
+
+如果当前版本不接受远程引用，直接用 [策略组文件](https://raw.githubusercontent.com/fffllight/surge-rules/main/groups/mesl.conf) 的内容替换整个 `[Proxy Group]` 段。粘贴版仍会随订阅更新节点，但不跟随仓库更新组定义。
+
+`Proxy` → `🌐 地区选择` → 地区组 → 节点。业务组选择 `Proxy` 跟随全局出口，或单独指定地区。地区组手动选择；家宽和低倍率按节点名额外筛选。Auto 和 Fallback 跨地区，固定出口时不要选。首次启用前检查各组选择。
+
+业务组名来自本机 MESL Clash 订阅，主组映射为 Surge 的 `Proxy`。如手机规则引用了不同名称，请保留原配置并核对缺失组。回滚时切回原配置即可。
+
 ## 一次安装全部规则
 
 在 Surge → 模块 → 通过 URL 安装，粘贴 [Cyan 综合分流](https://raw.githubusercontent.com/fffllight/surge-rules/main/modules/cyan.sgmodule) 的链接。启用前确认当前配置已有 `Tailscale`、`🤖 AI` 和 `Proxy` 策略。综合模块包含下方三个模块的规则，请勿重复启用。没有 Tailscale 策略时，可单独安装需要的模块。
